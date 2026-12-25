@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="tr" data-palette="ikon" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" id="meta-theme-color" content="#FFFFFF" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Dosya Üssü" />
+  <title>Dosya Üssü</title>
+  <script>
+    (function () {
+      try {
+        var p = localStorage.getItem("du_palette_v1") || "ikon";
+        if (["ikon", "editorial", "orman", "okyanus"].indexOf(p) === -1) p = "ikon";
+        var t = localStorage.getItem("du_theme_v1") || "light";
+        if (t !== "light" && t !== "dark") t = "light";
+        var r = document.documentElement;
+        r.dataset.palette = p;
+        r.dataset.theme = t;
+        var colors = {
+          ikon: { light: "#F5F7FC", dark: "#0D1118" },
+          editorial: { light: "#EFE8DB", dark: "#171412" },
+          orman: { light: "#F1F6F3", dark: "#0D1511" },
+          okyanus: { light: "#F0F6FA", dark: "#0B131B" }
+        };
+        var m = document.getElementById("meta-theme-color");
+        if (m) m.content = colors[p][t];
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="manifest" href="./manifest.webmanifest?v=1" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="./styles.min.css?v=1" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark">
+            <img src="./icon-192.png" alt="Dosya Üssü" />
+          </div>
+          <div class="brand-text">
+            <h1 class="brand-title serif">Dosya Üssü</h1>
+            <p class="brand-sub"><span class="privacy-dot" aria-hidden="true"></span><span>%100 Cihaz İçi · Çevrimdışı</span></p>
+          </div>
+        </div>
+
+        <!-- iPad / Desktop 3-Tab Switcher -->
+        <nav class="desktop-nav" aria-label="Ana sekmeler">
+          <button type="button" class="desktop-nav-btn" data-tab="pdf" data-active="false">
+            <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+            <span>PDF</span>
+          </button>
+          <button type="button" class="desktop-nav-btn" data-tab="image" data-active="true">
+            <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+            <span>Görsel</span>
+          </button>
+          <button type="button" class="desktop-nav-btn" data-tab="archive" data-active="false">
+            <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+            <span>Arşiv</span>
+          </button>
+        </nav>
+
+        <div class="topbar-actions">
+          <button type="button" id="btn-quick-theme" class="icon-btn" title="Açık / Koyu Mod" aria-label="Açık veya koyu tema değiştir">
+            <svg id="ico-theme-sun" class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            <svg id="ico-theme-moon" class="ui-ico hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+          <button type="button" id="btn-open-settings" class="icon-btn" title="Görünüm ve Ayarlar" aria-label="Görünüm ve ayarları aç">
+            <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Stage -->
+    <main class="main-stage">
+      <!-- ==================== TAB 1 (CENTER / DEFAULT): GÖRSEL ==================== -->
+      <section id="view-image" class="view-panel" data-active="true" aria-label="Görsel Sıkıştırma ve Dönüştürme">
+        <div class="card">
+          <div id="img-dropzone" class="dropzone" tabindex="0" role="button" aria-label="Fotoğraf seç veya sürükle">
+            <input id="img-file-input" class="file-input-hidden" type="file" accept="image/*,.heic,.heif,.avif,.webp,.svg" multiple />
+            <div class="dropzone-ico">
+              <svg class="ui-ico ui-ico--xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+            </div>
+            <p class="dropzone-title">Fotoğraf Seç veya Buraya Bırak</p>
+            <p class="dropzone-sub">JPG, PNG, WebP, HEIC, AVIF, GIF, BMP, SVG destekler. Toplu yükleme yapabilirsin; dosyalar cihazından dışarı çıkmaz.</p>
+            <div class="dropzone-actions">
+              <button type="button" id="btn-img-pick" class="btn-primary">
+                <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                <span>Fotoğraf Seç</span>
+              </button>
+              <button type="button" id="btn-img-paste" class="btn-secondary">
+                <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+                <span>Panodan Yapıştır</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Core Controls -->
+          <div class="control-grid control-grid--two" style="margin-top:16px;">
+            <!-- Format Picker -->
+            <div class="field-group">
+              <div class="field-label">
+                <span>Çıktı Formatı</span>
+                <span id="img-format-hint" class="field-value">Akıllı En Küçük</span>
+              </div>
+              <div id="img-format-chips" class="chip-scroll">
+                <button type="button" class="chip" data-fmt="auto" data-active="true">Akıllı En Küçük</button>
+                <button type="button" class="chip" data-fmt="jpeg" data-active="false">JPG</button>
+                <button type="button" class="chip" data-fmt="webp" data-active="false">WebP</button>
+                <button type="button" class="chip" data-fmt="png" data-active="false">PNG</button>
+                <button type="button" class="chip" data-fmt="avif" data-active="false" id="chip-avif">AVIF</button>
+                <button type="button" class="chip" data-fmt="ico" data-active="false">ICO</button>
+              </div>
+            </div>
+
+            <!-- Mode Switch (Quality vs Target KB/MB) -->
+            <div class="field-group">
+              <div class="field-label">
+                <span>Sıkıştırma Yöntemi</span>
+              </div>
+              <div class="seg-group" style="width:100%;">
+                <button type="button" class="seg-btn" style="flex:1;" data-img-mode="quality" data-active="true">
+                  <svg class="ui-ico ui-ico--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="21" y2="21"/><line x1="4" x2="20" y1="14" y2="14"/><line x1="4" x2="20" y1="7" y2="7"/><circle cx="14" cy="7" r="2"/><circle cx="9" cy="14" r="2"/><circle cx="16" cy="21" r="2"/></svg>
+                  <span>Kalite Ayarı</span>
+                </button>
+                <button type="button" class="seg-btn" style="flex:1;" data-img-mode="target" data-active="false">
+                  <svg class="ui-ico ui-ico--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                  <span>Hedef Boyut (KB/MB)</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quality Controls -->
+          <div id="img-quality-box" class="field-group" style="margin-top:14px;">
+            <div class="field-label">
+              <span>Görsel Kalitesi</span>
+              <span id="img-quality-val" class="field-value num">%80</span>
+            </div>
+            <input id="img-quality-slider" class="range-slider" type="range" min="15" max="100" value="80" />
+            <div class="chip-row" style="margin-top:4px;">
+              <button type="button" class="chip" data-qpreset="90" data-active="false">Hafif (%90)</button>
+              <button type="button" class="chip" data-qpreset="80" data-active="true">Dengeli (%80)</button>
+              <button type="button" class="chip" data-qpreset="62" data-active="false">Güçlü (%62)</button>
+              <button type="button" class="chip" data-qpreset="42" data-active="false">Ekstrem (%42)</button>
+            </div>
+          </div>
+
+          <!-- Target Size Controls -->
+          <div id="img-target-box" class="field-group hidden" style="margin-top:14px;">
+            <div class="field-label">
+              <span>Üst Boyut Sınırı (ÖSYM / Form / E-posta)</span>
+              <span id="img-target-preview" class="field-value num">En fazla 200 KB</span>
+            </div>
+            <div class="chip-scroll">
+              <button type="button" class="chip" data-tpreset="100" data-active="false">100 KB (Form)</button>
+              <button type="button" class="chip" data-tpreset="200" data-active="true">200 KB</button>
+              <button type="button" class="chip" data-tpreset="500" data-active="false">500 KB</button>
+              <button type="button" class="chip" data-tpreset="1024" data-active="false">1 MB</button>
+              <button type="button" class="chip" data-tpreset="2048" data-active="false">2 MB</button>
+            </div>
+            <div class="inline-row" style="margin-top:6px;">
+              <input id="img-target-num" class="input num" type="number" min="10" max="50000" step="10" value="200" style="max-width:160px;" aria-label="Hedef dosya boyutu" />
+              <div class="seg-group">
+                <button type="button" class="seg-btn" data-tunit="kb" data-active="true">KB</button>
+                <button type="button" class="seg-btn" data-tunit="mb" data-active="false">MB</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Collapsible Advanced Options -->
+          <details class="adv-details">
+            <summary class="adv-summary">
+              <span class="adv-summary-left">
+                <svg class="ui-ico ui-ico--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 14 10"/><path d="M10 14 3 21"/><path d="M16 3h5v5"/><path d="M8 21H3v-5"/></svg>
+                <span>Boyutlandırma, Döndürme, Belge Modu &amp; Gizlilik</span>
+              </span>
+              <svg class="ui-ico ui-ico--sm adv-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="adv-body">
+              <!-- Resize Mode -->
+              <div class="field-group">
+                <div class="field-label"><span>Çözünürlük / Yeniden Boyutlandırma</span></div>
+                <div class="chip-scroll" id="img-resize-chips">
+                  <button type="button" class="chip" data-rmode="none" data-active="true">Orijinal Boyut</button>
+                  <button type="button" class="chip" data-rmode="maxEdge" data-active="false">En Uzun Kenar</button>
+                  <button type="button" class="chip" data-rmode="percent" data-active="false">Yüzde (%)</button>
+                  <button type="button" class="chip" data-rmode="exact" data-active="false">Özel G × Y</button>
+                </div>
+
+                <div id="resize-maxedge-box" class="inline-row hidden" style="margin-top:6px;">
+                  <button type="button" class="chip" data-edge="1920" data-active="true">1920 px</button>
+                  <button type="button" class="chip" data-edge="1280" data-active="false">1280 px</button>
+                  <button type="button" class="chip" data-edge="1080" data-active="false">1080 px</button>
+                  <button type="button" class="chip" data-edge="800" data-active="false">800 px</button>
+                  <input id="img-maxedge-input" class="input num" type="number" min="64" max="8000" value="1920" style="max-width:120px;" aria-label="En uzun kenar piksel" />
+                </div>
+
+                <div id="resize-percent-box" class="inline-row hidden" style="margin-top:6px;">
+                  <button type="button" class="chip" data-pct="75" data-active="true">%75</button>
+                  <button type="button" class="chip" data-pct="50" data-active="false">%50</button>
+                  <button type="button" class="chip" data-pct="25" data-active="false">%25</button>
+                  <input id="img-pct-input" class="input num" type="number" min="10" max="99" value="75" style="max-width:100px;" aria-label="Yüzde oranı" />
+                </div>
+
+                <div id="resize-exact-box" class="inline-row hidden" style="margin-top:6px;">
+                  <input id="img-w-input" class="input num" type="number" min="16" max="8000" placeholder="Genişlik (px)" style="max-width:150px;" />
+                  <span style="color:var(--muted);font-weight:700;">×</span>
+                  <input id="img-h-input" class="input num" type="number" min="16" max="8000" placeholder="Yükseklik (px)" style="max-width:150px;" />
+                </div>
+              </div>
+
+              <!-- Quick Transform -->
+              <div class="field-group">
+                <div class="field-label">
+                  <span>Yön &amp; Arka Plan</span>
+                  <span id="img-rot-label" class="field-value num">0°</span>
+                </div>
+                <div class="inline-row">
+                  <button type="button" id="btn-img-rot" class="btn-secondary btn-sm">
+                    <svg class="ui-ico ui-ico--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+                    <span>90° Döndür</span>
+                  </button>
+                  <button type="button" id="btn-img-flip" class="btn-secondary btn-sm">
+                    <svg class="ui-ico ui-ico--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h3"/><path d="M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3"/><path d="M12 20v2"/><path d="M12 14v2"/><path d="M12 8v2"/><path d="M12 2v2"/></svg>
+                    <span>Yatay Çevir</span>
+                  </button>
+                  <label class="inline-row" style="font-size:13px;font-weight:600;color:var(--fg-soft);">
+                    <span>JPG Dolgu:</span>
+                    <input id="img-bg-color" type="color" value="#FFFFFF" style="width:34px;height:30px;border:1px solid var(--border);border-radius:8px;background:transparent;cursor:pointer;" />
+                  </label>
+                </div>
+              </div>
+
+              <!-- Toggles -->
+              <div class="control-grid control-grid--two">
+                <label class="toggle-row">
+                  <span class="toggle-text">
+                    <span class="toggle-title">Akıllı PNG Sıkıştırma</span>
+                    <span class="toggle-desc">256-renk paletiyle PNG'leri %55–80 küçültür</span>
+                  </span>
+                  <span class="switch"><input id="chk-png-lossy" type="checkbox" checked /><span class="switch-track"></span></span>
+                </label>
+
+                <label class="toggle-row">
+                  <span class="toggle-text">
+                    <span class="toggle-title">Belge / Not Modu (Siyah-Beyaz)</span>
+                    <span class="toggle-desc">Ders notu ve kitap sayfalarını keskinleştirir</span>
+                  </span>
+                  <span class="switch"><input id="chk-doc-mode" type="checkbox" /><span class="switch-track"></span></span>
+                </label>
+
+                <label class="toggle-row">
+                  <span class="toggle-text">
+                    <span class="toggle-title">EXIF &amp; GPS Temizle</span>
+                    <span class="toggle-desc">Kamera modeli ve konum bilgisi otomatik silinir</span>
+                  </span>
+                  <span class="switch"><input id="chk-strip-exif" type="checkbox" checked disabled /><span class="switch-track"></span></span>
+                </label>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Progress -->
+        <div id="img-progress" class="progress-wrap hidden">
+          <div class="progress-head">
+            <span id="img-progress-text">İşleniyor...</span>
+            <span id="img-progress-pct" class="num">%0</span>
+          </div>
+          <div class="progress-track"><div id="img-progress-fill" class="progress-fill"></div></div>
+        </div>
+
+        <!-- Batch Summary & Actions -->
+        <div id="img-summary" class="summary-strip hidden">
+          <div class="summary-metrics">
+            <div class="metric-item">
+              <span class="metric-label">Dosya</span>
+              <span id="sum-count" class="metric-val num">0</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">Önce → Sonra</span>
+              <span id="sum-sizes" class="metric-val num">0 KB → 0 KB</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">Tasarruf</span>
+              <span id="sum-saved" class="metric-val metric-val--good num">-%0</span>
+            </div>
+          </div>
+          <div class="inline-row">
+            <button type="button" id="btn-img-reprocess" class="btn-secondary btn-sm">
+              <svg class="ui-ico ui-ico--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+              <span>Ayarları Uygula</span>
+            </button>
+            <button type="button" id="btn-img-zip" class="btn-primary btn-sm">
+              <svg class="ui-ico ui-ico--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+              <span>Hepsini ZIP İndir</span>
+            </button>
+            <button type="button" id="btn-img-topdf" class="btn-secondary btn-sm" title="Sonuçları tek PDF yap">
+              <svg class="ui-ico ui-ico--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
+              <span>PDF Yap</span>
+            </button>
+            <button type="button" id="btn-img-clear" class="btn-danger-soft btn-sm" title="Listeyi temizle" aria-label="Listeyi temizle">
+              <svg class="ui-ico ui-ico--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Results Grid -->
+        <div id="img-results" class="result-list"></div>
+      </section>
+
+      <!-- ==================== TAB 2 (LEFT): PDF ATÖLYESİ ==================== -->
+      <section id="view-pdf" class="view-panel" data-active="false" aria-label="PDF Araçları">
+        <div class="subtool-bar">
+          <div class="chip-scroll" id="pdf-subtool-chips">
+            <button type="button" class="chip" data-pdftool="compress" data-active="true">PDF Sıkıştır</button>
+            <button type="button" class="chip" data-pdftool="img2pdf" data-active="false">Görsel → PDF</button>
+            <button type="button" class="chip" data-pdftool="pdf2img" data-active="false">PDF → Görsel</button>
+            <button type="button" class="chip" data-pdftool="merge" data-active="false">PDF Birleştir</button>
+            <button type="button" class="chip" data-pdftool="split" data-active="false">Sayfa Ayıkla</button>
+          </div>
+        </div>
+
+        <!-- PDF Progress -->
+        <div id="pdf-progress" class="progress-wrap hidden" style="margin-bottom:14px;">
+          <div class="progress-head">
+            <span id="pdf-progress-text">PDF işleniyor...</span>
+            <span id="pdf-progress-pct" class="num">%0</span>
+          </div>
+          <div class="progress-track"><div id="pdf-progress-fill" class="progress-fill"></div></div>
+        </div>
+
+        <!-- Subtool 1: Compress PDF -->
+        <div class="subtool-panel" data-pdftool-panel="compress" data-active="true">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">PDF Boyutu Küçült</h2>
+                <p class="card-sub">Büyük taranmış PDF, ders notu veya belgeleri tamamen cihaz içinde sıkıştır.</p>
+              </div>
+            </div>
+
+            <div class="control-grid control-grid--two" style="margin-bottom:14px;">
+              <div class="field-group">
+                <div class="field-label"><span>Sıkıştırma Düzeyi</span></div>
+                <div class="seg-group" style="width:100%;">
+                  <button type="button" class="seg-btn" style="flex:1;" data-pdf-level="light" data-active="false">Hafif (Net)</button>
+                  <button type="button" class="seg-btn" style="flex:1;" data-pdf-level="balanced" data-active="true">Dengeli</button>
+                  <button type="button" class="seg-btn" style="flex:1;" data-pdf-level="max" data-active="false">Maksimum</button>
+                </div>
+              </div>
+              <label class="toggle-row">
+                <span class="toggle-text">
+                  <span class="toggle-title">Siyah-Beyaz Belge Modu</span>
+                  <span class="toggle-desc">Kitap ve soru PDF'lerinde ekstra %40+ tasarruf</span>
+                </span>
+                <span class="switch"><input id="chk-pdf-gray" type="checkbox" /><span class="switch-track"></span></span>
+              </label>
+            </div>
+
+            <div id="pdf-comp-drop" class="dropzone" tabindex="0" role="button">
+              <input id="pdf-comp-input" class="file-input-hidden" type="file" accept="application/pdf,.pdf" />
+              <div class="dropzone-ico">
+                <svg class="ui-ico ui-ico--xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+              </div>
+              <p class="dropzone-title">Sıkıştırılacak PDF Seç</p>
+              <p class="dropzone-sub">Saf metin PDF'lerde otomatik kayıpsız sıkıştırma korunur; şişirme yapmaz.</p>
+            </div>
+
+            <div id="pdf-comp-result" style="margin-top:14px;"></div>
+          </div>
+        </div>
+
+        <!-- Subtool 2: Images to PDF -->
+        <div class="subtool-panel" data-pdftool-panel="img2pdf" data-active="false">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Fotoğraflardan PDF Oluştur</h2>
+                <p class="card-sub">Birden çok fotoğrafı sıralayıp tek bir A4 veya orijinal boyut PDF yap.</p>
+              </div>
+            </div>
+
+            <div class="control-grid control-grid--two" style="margin-bottom:14px;">
+              <div class="field-group">
+                <div class="field-label"><span>Sayfa Boyutu</span></div>
+                <div class="seg-group" style="width:100%;">
+                  <button type="button" class="seg-btn" style="flex:1;" data-i2p-size="a4" data-active="true">A4 (Otomatik Yön)</button>
+                  <button type="button" class="seg-btn" style="flex:1;" data-i2p-size="original" data-active="false">Orijinal Boyut</button>
+                </div>
+              </div>
+              <label class="toggle-row">
+                <span class="toggle-text">
+                  <span class="toggle-title">Siyah-Beyaz Tarama Efekti</span>
+                  <span class="toggle-desc">Defter ve fotokopi notları için yüksek kontrast</span>
+                </span>
+                <span class="switch"><input id="chk-i2p-doc" type="checkbox" /><span class="switch-track"></span></span>
+              </label>
+            </div>
+
+            <div id="i2p-drop" class="dropzone" tabindex="0" role="button">
+              <input id="i2p-input" class="file-input-hidden" type="file" accept="image/*,.heic,.heif" multiple />
+              <div class="dropzone-ico">
+                <svg class="ui-ico ui-ico--xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+              </div>
+              <p class="dropzone-title">PDF'e Dönüştürülecek Fotoğrafları Ekle</p>
+              <p class="dropzone-sub">Birden fazla sayfa seçip sırasını aşağıdan ayarlayabilirsin.</p>
+            </div>
+
+            <div id="i2p-queue" class="queue-list"></div>
+            <div id="i2p-actions" class="inline-row hidden" style="margin-top:14px;">
+              <button type="button" id="btn-i2p-run" class="btn-primary">
+                <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
+                <span>PDF Oluştur</span>
+              </button>
+              <button type="button" id="btn-i2p-clear" class="btn-danger-soft">Temizle</button>
+            </div>
+            <div id="i2p-result" style="margin-top:14px;"></div>
+          </div>
+        </div>
+
+        <!-- Subtool 3: PDF to Images -->
+        <div class="subtool-panel" data-pdftool-panel="pdf2img" data-active="false">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">PDF Sayfalarını Görsele Çevir</h2>
+                <p class="card-sub">Her sayfayı JPG, PNG veya WebP olarak dışa aktar; tek tıkla ZIP indir.</p>
+              </div>
+            </div>
+
+            <div class="control-grid control-grid--two" style="margin-bottom:14px;">
+              <div class="field-group">
+                <div class="field-label"><span>Görsel Formatı &amp; Çözünürlük</span></div>
+                <div class="inline-row">
+                  <div class="seg-group">
+                    <button type="button" class="seg-btn" data-p2i-fmt="jpeg" data-active="true">JPG</button>
+                    <button type="button" class="seg-btn" data-p2i-fmt="png" data-active="false">PNG</button>
+                    <button type="button" class="seg-btn" data-p2i-fmt="webp" data-active="false">WebP</button>
+                  </div>
+                  <div class="seg-group">
+                    <button type="button" class="seg-btn" data-p2i-dpi="110" data-active="false">110 DPI</button>
+                    <button type="button" class="seg-btn" data-p2i-dpi="150" data-active="true">150 DPI</button>
+                    <button type="button" class="seg-btn" data-p2i-dpi="200" data-active="false">200 DPI</button>
+                  </div>
+                </div>
+              </div>
+              <div class="field-group">
+                <div class="field-label"><span>Sayfa Aralığı (Boş = Tümü)</span></div>
+                <input id="p2i-range" class="input" type="text" placeholder="Örn: 1-3, 5 (boş bırak: tüm sayfalar)" />
+              </div>
+            </div>
+
+            <div id="p2i-drop" class="dropzone" tabindex="0" role="button">
+              <input id="p2i-input" class="file-input-hidden" type="file" accept="application/pdf,.pdf" />
+              <div class="dropzone-ico">
+                <svg class="ui-ico ui-ico--xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><circle cx="10" cy="13" r="2"/><path d="m20 17-1.09-1.09a2 2 0 0 0-2.82 0L10 22"/></svg>
+              </div>
+              <p class="dropzone-title">Görsele Çevrilecek PDF Seç</p>
+              <p class="dropzone-sub">Sayfalar seçtiğin formatta anında cihazında oluşturulur.</p>
+            </div>
+
+            <div id="p2i-summary" class="summary-strip hidden"></div>
+            <div id="p2i-results" class="result-list"></div>
+          </div>
+        </div>
+
+        <!-- Subtool 4: Merge PDFs -->
+        <div class="subtool-panel" data-pdftool-panel="merge" data-active="false">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">PDF Birleştir</h2>
+                <p class="card-sub">Birden fazla PDF dosyasını istediğin sırada tek dosyada topla.</p>
+              </div>
+            </div>
+
+            <div id="merge-drop" class="dropzone" tabindex="0" role="button">
+              <input id="merge-input" class="file-input-hidden" type="file" accept="application/pdf,.pdf" multiple />
+              <div class="dropzone-ico">
+                <svg class="ui-ico ui-ico--xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>
+              </div>
+              <p class="dropzone-title">Birleştirilecek PDF Dosyalarını Ekle</p>
+              <p class="dropzone-sub">En az 2 PDF ekle; sırasını yukarı/aşağı oklarla düzenle.</p>
+            </div>
+
+            <div id="merge-queue" class="queue-list"></div>
+            <div id="merge-actions" class="inline-row hidden" style="margin-top:14px;">
+              <button type="button" id="btn-merge-run" class="btn-primary">PDF'leri Birleştir</button>
+              <button type="button" id="btn-merge-clear" class="btn-danger-soft">Temizle</button>
+            </div>
+            <div id="merge-result" style="margin-top:14px;"></div>
+          </div>
+        </div>
+
+        <!-- Subtool 5: Split / Extract PDF Pages -->
+        <div class="subtool-panel" data-pdftool-panel="split" data-active="false">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">PDF Sayfa Ayıkla / Böl</h2>
+                <p class="card-sub">Sadece ihtiyacın olan sayfaları seçip hafif yeni bir PDF çıkar.</p>
+              </div>
+            </div>
+
+            <div id="split-drop" class="dropzone" tabindex="0" role="button">
+              <input id="split-input" class="file-input-hidden" type="file" accept="application/pdf,.pdf" />
+              <div class="dropzone-ico">
+                <svg class="ui-ico ui-ico--xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg>
+              </div>
+              <p class="dropzone-title">Bölünecek PDF Dosyasını Seç</p>
+              <p class="dropzone-sub">Seçtikten sonra toplam sayfa sayısını görüp aralık belirleyebilirsin.</p>
+            </div>
+
+            <div id="split-controls" class="hidden" style="margin-top:14px;">
+              <div class="field-group">
+                <div class="field-label">
+                  <span>Alınacak Sayfalar</span>
+                  <span id="split-file-meta" class="field-value num">0 sayfa</span>
+                </div>
+                <div class="inline-row">
+                  <input id="split-range-input" class="input" type="text" placeholder="Örn: 1-3, 5, 8-10" style="flex:1;min-width:180px;" />
+                  <button type="button" id="btn-split-run" class="btn-primary">Sayfaları Çıkar</button>
+                </div>
+              </div>
+            </div>
+            <div id="split-result" style="margin-top:14px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3 (RIGHT): ARŞİV & ARAÇLAR ==================== -->
+      <section id="view-archive" class="view-panel" data-active="false" aria-label="Arşiv ve Genel Dosya Araçları">
+        <div class="subtool-bar">
+          <div class="chip-scroll" id="arc-subtool-chips">
+            <button type="button" class="chip" data-arctool="zip-create" data-active="true">ZIP Paketle</button>
+            <button type="button" class="chip" data-arctool="zip-extract" data-active="false">ZIP Aç</button>
+            <button type="button" class="chip" data-arctool="svg-gz" data-active="false">SVG &amp; GZIP</button>
+            <button type="button" class="chip" data-arctool="inspect" data-active="false">Dosya Dedektifi</button>
+          </div>
+        </div>
+
+        <!-- Archive Tool 1: Create ZIP -->
+        <div class="subtool-panel" data-arctool-panel="zip-create" data-active="true">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Dosyaları ZIP ile Paketle &amp; Sıkıştır</h2>
+                <p class="card-sub">Her tür dosyayı (DOCX, TXT, JSON, PDF, fotoğraf) DEFLATE sıkıştırmayla tek ZIP yap.</p>
+              </div>
+            </div>
+
+            <div class="control-grid control-grid--two" style="margin-bottom:14px;">
+              <div class="field-group">
+                <div class="field-label"><span>Arşiv Adı</span></div>
+                <input id="zip-out-name" class="input" type="text" value="dosyalar.zip" placeholder="dosyalar.zip" />
+              </div>
+              <label class="toggle-row">
+                <span class="toggle-text">
+                  <span class="toggle-title">Türkçe Karakterleri Temizle</span>
+                  <span class="toggle-desc">Dosya adlarını web/sistem uyumlu küçük harfe çevirir</span>
+                </span>
+                <span class="switch"><input id="chk-zip-slug" type="checkbox" /><span class="switch-track"></span></span>
+              </label>
+            </div>
+
+            <div id="zip-create-drop" class="dropzone" tabindex="0" role="button">
+              <input id="zip-create-input" class="file-input-hidden" type="file" multiple />
+              <div class="dropzone-ico">
+                <svg class="ui-ico ui-ico--xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+              </div>
+              <p class="dropzone-title">Paketlenip Sıkıştırılacak Dosyaları Seç</p>
+              <p class="dropzone-sub">İstediğin kadar ve her türden dosya ekleyebilirsin.</p>
+            </div>
+
+            <div id="zip-create-queue" class="queue-list"></div>
+            <div id="zip-create-actions" class="inline-row hidden" style="margin-top:14px;">
+              <button type="button" id="btn-zip-build" class="btn-primary">ZIP Oluştur ve İndir</button>
+              <button type="button" id="btn-zip-clear" class="btn-danger-soft">Temizle</button>
+            </div>
+            <div id="zip-create-result" style="margin-top:14px;"></div>
+          </div>
+        </div>
+
+        <!-- Archive Tool 2: Extract ZIP -->
+        <div class="subtool-panel" data-arctool-panel="zip-extract" data-active="false">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">ZIP Arşivi Aç ve İncele</h2>
+                <p class="card-sub">ZIP içindeki tüm dosyaları gör, istediğini tek tek indir.</p>
+              </div>
+            </div>
+
+            <div id="zip-ext-drop" class="dropzone" tabindex="0" role="button">
+              <input id="zip-ext-input" class="file-input-hidden" type="file" accept=".zip,application/zip" />
+              <div class="dropzone-ico">
+                <svg class="ui-ico ui-ico--xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/><path d="M12 10v6"/><path d="m15 13-3 3-3-3"/></svg>
+              </div>
+              <p class="dropzone-title">Açılacak ZIP Dosyasını Seç</p>
+              <p class="dropzone-sub">Arşiv tamamen tarayıcıda açılır; sunucuya gönderilmez.</p>
+            </div>
+
+            <div id="zip-ext-summary" style="margin-top:14px;"></div>
+            <div id="zip-ext-list" class="queue-list"></div>
+          </div>
+        </div>
+
+        <!-- Archive Tool 3: SVG & GZIP -->
+        <div class="subtool-panel" data-arctool-panel="svg-gz" data-active="false">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">SVG Sadeleştirici</h2>
+                <p class="card-sub">Editör kalıntılarını, yorumları ve fazla ondalıkları temizleyip SVG'yi %30–60 küçült.</p>
+              </div>
+            </div>
+            <div id="svg-opt-drop" class="dropzone" tabindex="0" role="button">
+              <input id="svg-opt-input" class="file-input-hidden" type="file" accept=".svg,image/svg+xml" multiple />
+              <div class="dropzone-ico">
+                <svg class="ui-ico ui-ico--xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </div>
+              <p class="dropzone-title">SVG Dosyası Seç</p>
+              <p class="dropzone-sub">Vektör kalitesi bozulmadan gereksiz kodlar ayıklanır.</p>
+            </div>
+            <div id="svg-opt-results" class="result-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">GZIP (.gz) Sıkıştır / Aç</h2>
+                <p class="card-sub">Normal dosya seçersen `.gz` olarak sıkıştırır; `.gz` seçersen otomatik açar.</p>
+              </div>
+            </div>
+            <div id="gz-drop" class="dropzone" tabindex="0" role="button">
+              <input id="gz-input" class="file-input-hidden" type="file" />
+              <div class="dropzone-ico">
+                <svg class="ui-ico ui-ico--xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v6"/><path d="m15 6-3 3-3-3"/><path d="M12 21v-6"/><path d="m9 18 3-3 3 3"/><line x1="4" x2="20" y1="12" y2="12"/></svg>
+              </div>
+              <p class="dropzone-title">Herhangi Bir Dosya veya .gz Seç</p>
+              <p class="dropzone-sub">JSON, CSV, SQL, log veya yedek dosyalarında çok yüksek sıkıştırma sağlar.</p>
+            </div>
+            <div id="gz-result" style="margin-top:14px;"></div>
+          </div>
+        </div>
+
+        <!-- Archive Tool 4: File Inspector -->
+        <div class="subtool-panel" data-arctool-panel="inspect" data-active="false">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Dosya Dedektifi (Tür, EXIF &amp; SHA-256)</h2>
+                <p class="card-sub">Dosyanın uzantısı değişmiş olsa bile gerçek türünü, kamera/GPS verisini ve SHA-256 parmak izini göster.</p>
+              </div>
+            </div>
+
+            <div id="inspect-drop" class="dropzone" tabindex="0" role="button">
+              <input id="inspect-input" class="file-input-hidden" type="file" />
+              <div class="dropzone-ico">
+                <svg class="ui-ico ui-ico--xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              </div>
+              <p class="dropzone-title">İncelenecek Dosyayı Seç</p>
+              <p class="dropzone-sub">Fotoğraf, PDF, ZIP veya herhangi bir dosya.</p>
+            </div>
+
+            <div id="inspect-result"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile 3-Tab Draggable Glass Capsule Bottom Nav (PDF · Görsel [Center] · Arşiv) -->
+    <div class="bottom-nav-wrap">
+      <nav id="glass-capsule" class="glass-capsule" aria-label="Alt gezinme menüsü">
+        <div id="capsule-pill" class="capsule-pill" style="transform: translateX(100%);"></div>
+        <button type="button" class="capsule-btn" data-tab="pdf" data-index="0" data-active="false">
+          <svg class="ui-ico ui-ico--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
+          <span>PDF</span>
+        </button>
+        <button type="button" class="capsule-btn" data-tab="image" data-index="1" data-active="true">
+          <svg class="ui-ico ui-ico--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+          <span>Görsel</span>
+        </button>
+        <button type="button" class="capsule-btn" data-tab="archive" data-index="2" data-active="false">
+          <svg class="ui-ico ui-ico--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          <span>Arşiv</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Settings & Theme Modal -->
+  <div id="modal-settings" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 id="settings-title" class="modal-title">Görünüm ve Sistem</h2>
+        <button type="button" id="btn-close-settings" class="icon-btn icon-btn--sm" aria-label="Kapat">
+          <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="field-group">
+        <div class="field-label"><span>Tema Modu</span></div>
+        <div class="seg-group" style="width:100%;">
+          <button type="button" class="seg-btn" style="flex:1;" data-set-theme="light" data-active="true">Açık (Beyaz)</button>
+          <button type="button" class="seg-btn" style="flex:1;" data-set-theme="dark" data-active="false">Koyu</button>
+        </div>
+      </div>
+
+      <div class="field-group" style="margin-top:16px;">
+        <div class="field-label"><span>Renk Paleti</span></div>
+        <div class="palette-grid">
+          <button type="button" class="palette-card" data-set-palette="ikon" data-active="true">
+            <span class="swatch-dots">
+              <span class="swatch-dot" style="background:#1D63DC;"></span>
+              <span class="swatch-dot" style="background:#15803D;"></span>
+              <span class="swatch-dot" style="background:#F59E0B;"></span>
+            </span>
+            <span>İkon</span>
+          </button>
+          <button type="button" class="palette-card" data-set-palette="editorial" data-active="false">
+            <span class="swatch-dots">
+              <span class="swatch-dot" style="background:#EFE8DB;"></span>
+              <span class="swatch-dot" style="background:#C84423;"></span>
+              <span class="swatch-dot" style="background:#1B5749;"></span>
+            </span>
+            <span>Editoryal</span>
+          </button>
+          <button type="button" class="palette-card" data-set-palette="orman" data-active="false">
+            <span class="swatch-dots">
+              <span class="swatch-dot" style="background:#166534;"></span>
+              <span class="swatch-dot" style="background:#0F766E;"></span>
+            </span>
+            <span>Orman</span>
+          </button>
+          <button type="button" class="palette-card" data-set-palette="okyanus" data-active="false">
+            <span class="swatch-dots">
+              <span class="swatch-dot" style="background:#0369A1;"></span>
+              <span class="swatch-dot" style="background:#0891B2;"></span>
+            </span>
+            <span>Okyanus</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="kv-grid" style="margin-top:16px;">
+        <div class="kv-row">
+          <span class="kv-key">Cihaz İçi Toplam Tasarruf</span>
+          <span id="stat-lifetime-saved" class="kv-val num">0 KB (0 dosya)</span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-key">Tarayıcı Motor Desteği</span>
+          <span id="stat-caps" class="kv-val">Kontrol ediliyor...</span>
+        </div>
+      </div>
+
+      <div class="inline-row" style="margin-top:16px;justify-content:space-between;">
+        <button type="button" id="btn-reset-cache" class="btn-secondary btn-sm">
+          <svg class="ui-ico ui-ico--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+          <span>Önbelleği Sıfırla</span>
+        </button>
+        <span style="font-size:12px;color:var(--muted);">v1.0 · Çevrimdışı PWA</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Before / After Squoosh-Style Compare Modal -->
+  <div id="modal-compare" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="compare-title">
+    <div class="modal-sheet modal-sheet--wide">
+      <div class="modal-head">
+        <div>
+          <h2 id="compare-title" class="modal-title">Önce / Sonra Karşılaştırma</h2>
+          <p id="compare-sub" class="card-sub num"></p>
+        </div>
+        <button type="button" id="btn-close-compare" class="icon-btn icon-btn--sm" aria-label="Karşılaştırmayı kapat">
+          <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="compare-stage" class="compare-stage">
+        <div class="compare-layer">
+          <img id="compare-img-before" alt="Orijinal görsel" />
+        </div>
+        <div id="compare-after-clip" class="compare-after-clip">
+          <div class="compare-layer">
+            <img id="compare-img-after" alt="Sıkıştırılmış görsel" />
+          </div>
+        </div>
+        <div id="compare-divider" class="compare-divider"></div>
+        <div id="compare-handle" class="compare-handle">
+          <svg class="ui-ico ui-ico--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18-6-6 6-6"/><path d="m15 6 6 6-6 6"/></svg>
+        </div>
+        <span id="compare-tag-before" class="compare-tag compare-tag--left num">Orijinal</span>
+        <span id="compare-tag-after" class="compare-tag compare-tag--right num">Yeni</span>
+      </div>
+
+      <div class="inline-row" style="margin-top:14px;justify-content:space-between;">
+        <div class="seg-group">
+          <button type="button" class="seg-btn" data-zoom="1" data-active="true">1×</button>
+          <button type="button" class="seg-btn" data-zoom="2" data-active="false">2×</button>
+          <button type="button" class="seg-btn" data-zoom="3" data-active="false">3×</button>
+        </div>
+        <div class="inline-row">
+          <button type="button" id="btn-compare-share" class="btn-secondary btn-sm">Paylaş</button>
+          <button type="button" id="btn-compare-dl" class="btn-primary btn-sm">İndir</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast & Update Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./zip-engine.min.js?v=1"></script>
+  <script src="./image-engine.min.js?v=1"></script>
+  <script src="./app.min.js?v=1"></script>
+</body>
+</html>
