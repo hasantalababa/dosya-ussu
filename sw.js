@@ -1,4 +1,4 @@
-const CACHE_NAME = "dosya-ussu-v3";
+const CACHE_NAME = "dosya-ussu-v4";
 const FONT_CACHE = "dosya-ussu-fonts-v1";
 const VENDOR_CACHE = "dosya-ussu-vendor-v1";
 
@@ -9,10 +9,10 @@ const CORE_ASSETS = [
   "./zip-engine.min.js?v=2",
   "./image-engine.min.js?v=2",
   "./app.min.js?v=3",
-  "./manifest.webmanifest?v=2",
-  "./icon-192.png?v=2",
-  "./icon-512.png?v=2",
-  "./apple-touch-icon.png?v=2"
+  "./manifest.webmanifest?v=4",
+  "./icon-192.png?v=4",
+  "./icon-512.png?v=4",
+  "./apple-touch-icon.png?v=4"
 ];
 
 function fetchWithTimeout(request, ms) {
