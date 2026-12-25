@@ -306,6 +306,18 @@ html, body {
   padding: 10px 16px;
 }
 
+.topbar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #2B73E8 0%, #34A853 35%, #FBBC05 68%, #EA4335 100%);
+  opacity: 0.92;
+  pointer-events: none;
+}
+
 .topbar-inner {
   max-width: 1060px;
   margin: 0 auto;
