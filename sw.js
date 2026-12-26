@@ -1,4 +1,4 @@
-const CACHE_NAME = "dosya-ussu-v4";
+const CACHE_NAME = "kademe-v5";
 const FONT_CACHE = "dosya-ussu-fonts-v1";
 const VENDOR_CACHE = "dosya-ussu-vendor-v1";
 
@@ -8,8 +8,8 @@ const CORE_ASSETS = [
   "./styles.min.css?v=2",
   "./zip-engine.min.js?v=2",
   "./image-engine.min.js?v=2",
-  "./app.min.js?v=3",
-  "./manifest.webmanifest?v=4",
+  "./app.min.js?v=5",
+  "./manifest.webmanifest?v=5",
   "./icon-192.png?v=4",
   "./icon-512.png?v=4",
   "./apple-touch-icon.png?v=4"

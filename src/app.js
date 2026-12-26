@@ -781,7 +781,7 @@
       if (!done.length) return;
       const entries = done.map((x) => ({ name: x.result.outputName, data: x.result.blob }));
       const zip = await window.DosyaZip.createZip(entries, { compress: false });
-      downloadBlob(zip.blob, `dosya-ussu-${done.length}-gorsel.zip`);
+      downloadBlob(zip.blob, `kademe-${done.length}-gorsel.zip`);
       showToast(`${done.length} görsel ZIP olarak indirildi.`);
     });
 

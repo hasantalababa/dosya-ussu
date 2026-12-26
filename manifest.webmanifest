@@ -1,7 +1,7 @@
 {
-  "name": "Dosya Üssü",
-  "short_name": "Dosya Üssü",
-  "description": "100% cihaz içi, çevrimdışı çalışan fotoğraf, PDF ve dosya sıkıştırma/dönüştürme üssü.",
+  "name": "Kademe",
+  "short_name": "Kademe",
+  "description": "100% cihaz içi, çevrimdışı çalışan fotoğraf, PDF ve dosya sıkıştırma/dönüştürme uygulaması.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

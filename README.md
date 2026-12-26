@@ -1,4 +1,4 @@
-# Dosya Üssü
+# Kademe
 
 **%100 cihaz içi, çevrimdışı çalışan, ücretsiz ($0) fotoğraf, PDF ve dosya sıkıştırma/dönüştürme PWA uygulaması.**
 
